@@ -1,4 +1,3 @@
-import "../../loadEnvironment";
 import bcrypt from "bcryptjs";
 import type { Response, Request, NextFunction } from "express";
 import mongoose from "mongoose";

@@ -1,9 +1,8 @@
-import type { NextFunction } from "express";
+import type { Response, Request, NextFunction } from "express";
 import bcrypt from "bcryptjs";
-import CustomError from "../../CustomError/CustomError";
-import User from "../../database/models/Users";
-
-import type { RegisterData } from "../../types/types";
+import type { RegisterData } from "../../types/types.js";
+import User from "../../database/models/Users.js";
+import CustomError from "../../CustomError/CustomError.js";
 
 export const registerUser = async (
   req: Request,
