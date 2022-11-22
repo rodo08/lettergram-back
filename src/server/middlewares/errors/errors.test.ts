@@ -1,6 +1,6 @@
 import type { Response } from "express";
 import CustomError from "../../../CustomError/CustomError";
-import { generalError } from "./errors";
+import { generalError, unknownEndpoint } from "./errors";
 
 const res: Partial<Response> = {
   status: jest.fn().mockReturnThis(),
@@ -42,6 +42,16 @@ describe("Given an errors middleware", () => {
 
         expect(res.status).toHaveBeenCalledWith(expectedStatus);
       });
+    });
+  });
+});
+
+describe("And the fucntion unkknownEndpoint", () => {
+  describe("When it receives a response", () => {
+    test("Then it should return the method", () => {
+      const expectedStatus = 404;
+      unknownEndpoint(null, res as Response);
+      expect(res.status).toHaveBeenCalledWith(expectedStatus);
     });
   });
 });
