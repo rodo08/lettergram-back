@@ -1,4 +1,4 @@
-import CustomError from "./CustomError";
+import CustomError from "./CustomError.js";
 
 describe("Given a CustomError", () => {
   describe("When it is invoked with the message 'General error', a status code 400, and a public message 'something went wrong, please try again later'", () => {
