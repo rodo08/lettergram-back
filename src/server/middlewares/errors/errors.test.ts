@@ -29,5 +29,19 @@ describe("Given an errors middleware", () => {
         expect(res.json).toHaveBeenCalledWith({ error: expectedMessage });
       });
     });
+
+    describe("When it receives a response  with customError and no status", () => {
+      test("Then it should return the status 500", () => {
+        const error = new Error("");
+
+        const expectedStatus = 500;
+
+        generalError(error as CustomError, null, res as Response, null);
+
+        expect(res.status).toHaveBeenCalledWith(expectedStatus);
+
+        expect(res.status).toHaveBeenCalledWith(expectedStatus);
+      });
+    });
   });
 });
