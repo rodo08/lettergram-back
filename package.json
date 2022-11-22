@@ -17,7 +17,6 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@types/eslint": "^8.4.10",
     "chalk": "^4.1.2",
     "debug": "^4.3.4",
     "dotenv": "^16.0.3",
