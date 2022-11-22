@@ -1,4 +1,3 @@
-import "../../../loadEnvironment.js";
 import type { Response, Request, NextFunction } from "express";
 import CustomError from "../../CustomError/CustomError";
 import User from "../../database/models/Users";
