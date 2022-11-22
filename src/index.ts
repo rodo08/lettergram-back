@@ -10,7 +10,7 @@ const debug = debugCreator("users:server");
 const { port, mongoDbUrl } = environment;
 
 try {
-  await startServer(app, +port);
+  await startServer(app, Number(port));
   debug(chalk.magenta("Start server"));
   await connectDatabase(mongoDbUrl);
   debug(chalk.blue("Connect data base"));

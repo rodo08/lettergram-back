@@ -9,6 +9,7 @@ const connectDatabase = async (mongoUrl: string) => {
     transform(doc, ret) {
       delete ret._id;
       delete ret.__v;
+
       // eslint-disable-next-line @typescript-eslint/no-unsafe-return
       return ret;
     },
