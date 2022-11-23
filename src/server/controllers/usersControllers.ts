@@ -1,3 +1,4 @@
+import "../../loadEnvironment.js";
 import type { Response, Request, NextFunction } from "express";
 import bcrypt from "bcryptjs";
 import type { RegisterData } from "../../types/types.js";
