@@ -24,7 +24,7 @@ afterAll(async () => {
 
 const registeredUser = {
   username: "rodrigo",
-  password: "1234",
+  password: "123456",
   email: "rod@rigo.com",
 };
 
