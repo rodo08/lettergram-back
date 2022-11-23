@@ -44,4 +44,22 @@ describe("Given a POST /users/register endpoint", () => {
       );
     });
   });
+
+  describe("When it receives a request username 'rodrigo' and this username exists in the database ", () => {
+    test("Then it should respond with a response status 500, and the message 'General Error'", async () => {
+      const expectedStatus = 500;
+
+      await User.create(registeredUser);
+
+      const response = await request(app)
+        .post("/users/signup")
+        .send(registeredUser)
+        .expect(expectedStatus);
+
+      expect(response.body).toHaveProperty(
+        "error",
+        "Error during registration"
+      );
+    });
+  });
 });
