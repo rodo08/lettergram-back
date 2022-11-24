@@ -1,4 +1,3 @@
-import "./loadEnvironment.js";
 import debugCreator from "debug";
 import environment from "./loadEnvironment.js";
 import startServer from "./server/startServer.js";

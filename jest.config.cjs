@@ -7,7 +7,9 @@ module.exports = {
   collectCoverageFrom: [
     "src/**/*.ts",
     "!src/index.ts",
-    "!src/loadEnvironments.ts",
+    "!src/loadEnvironment.ts",
+    "!src/server/startServer.ts",
+    "!src/database/index.ts",
   ],
   resolver: "jest-ts-webcompat-resolver",
 };
