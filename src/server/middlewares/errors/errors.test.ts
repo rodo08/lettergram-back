@@ -48,7 +48,7 @@ describe("Given an errors middleware", () => {
 
 describe("And the fucntion unkknownEndpoint", () => {
   describe("When it receives a response", () => {
-    test("Then it should return the method", () => {
+    test("Then it should return a response with method 404", () => {
       const expectedStatus = 404;
       unknownEndpoint(null, res as Response);
       expect(res.status).toHaveBeenCalledWith(expectedStatus);
