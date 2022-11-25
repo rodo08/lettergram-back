@@ -1,5 +1,5 @@
-import debugCreator from "debug";
 import environment from "./loadEnvironment.js";
+import debugCreator from "debug";
 import startServer from "./server/startServer.js";
 import app from "./server/app.js";
 import chalk from "chalk";
