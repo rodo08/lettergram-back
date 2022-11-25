@@ -4,18 +4,11 @@ import morgan from "morgan";
 import usersRouter from "./routers/userRouters.js";
 import { generalError, unknownEndpoint } from "./middlewares/errors/errors.js";
 import cors from "cors";
+import corsOptions from "../cors/corsOptions.js";
 
 const app = express();
 
-app.use(
-  cors({
-    origin: [
-      "https://rodrigo-rosales-final-project-202209.netlify.app/",
-      "http://localhost:4000",
-      "http://localhost:3000",
-    ],
-  })
-);
+app.use(cors(corsOptions));
 
 app.disable("x-powered-by");
 
