@@ -8,7 +8,7 @@ const corsOptions: CorsOptions = {
       return;
     }
 
-    callback(new Error("CORS policy error"), requestOrigin);
+    callback(new Error("CORS policy error"));
   },
 };
 

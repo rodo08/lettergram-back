@@ -4,13 +4,17 @@ import morgan from "morgan";
 import usersRouter from "./routers/userRouters.js";
 import { generalError, unknownEndpoint } from "./middlewares/errors/errors.js";
 import cors from "cors";
-import corsOptions from "../cors/corsOptions.js";
+import allowedOrigins from "../cors/allowedOriginsTypes.js";
 
 const app = express();
 
 app.disable("x-powered-by");
 
-app.use(cors(corsOptions));
+app.use(
+  cors({
+    origin: allowedOrigins,
+  })
+);
 
 app.use(morgan("dev"));
 

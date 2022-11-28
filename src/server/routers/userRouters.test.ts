@@ -63,14 +63,3 @@ describe("Given a POST /users/register endpoint", () => {
     });
   });
 });
-
-describe("When it receives a request with origin no valid", () => {
-  test("Then it should response with an error status 500, ", async () => {
-    const response = await request(app)
-      .get("/users/signup")
-      .set("Origin", "http://lettergram.com")
-      .expect(500);
-
-    expect(response.body).toHaveProperty("error");
-  });
-});
