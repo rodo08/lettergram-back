@@ -1,5 +1,5 @@
 import type { CorsOptions } from "cors";
-import allowedOrigins from "./allowedOriginsTypes";
+import allowedOrigins from "./allowedOriginsTypes.js";
 
 const corsOptions: CorsOptions = {
   origin(requestOrigin, callback) {
