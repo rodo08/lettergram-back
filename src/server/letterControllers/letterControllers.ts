@@ -1,0 +1,21 @@
+import type { NextFunction, Request, Response } from "express";
+import CustomError from "../../CustomError/CustomError";
+import Letter from "../../database/models/letters";
+
+export const getAllLetters = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const letters = await Letter.find();
+    res.status(200).json({ letters });
+  } catch (error: unknown) {
+    const throwError = new CustomError(
+      (error as Error).message,
+      500,
+      "There's no letters around"
+    );
+    next(throwError);
+  }
+};
