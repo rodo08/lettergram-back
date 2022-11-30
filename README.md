@@ -14,4 +14,5 @@
 
 ```
  - [GET] /letters/list: returns an array with all the letters created by the user
+
 ```
