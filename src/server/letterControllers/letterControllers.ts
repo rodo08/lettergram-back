@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import CustomError from "../../CustomError/CustomError";
-import Letter from "../../database/models/letters";
+import CustomError from "../../CustomError/CustomError.js";
+import Letter from "../../database/models/letters.js";
 
 export const getAllLetters = async (
   req: Request,
