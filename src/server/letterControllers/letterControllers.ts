@@ -1,4 +1,4 @@
-import "../../loadEnvironment";
+import "../../loadEnvironment.js";
 import type { NextFunction, Request, Response } from "express";
 import CustomError from "../../CustomError/CustomError.js";
 import Letter from "../../database/models/letters.js";
@@ -21,25 +21,6 @@ export const getAllLetters = async (
   }
 };
 
-export const getLettersById = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
-  try {
-    const { idLetter } = req.params;
-    const letter = await Letter.findById(idLetter);
-    res.status(200).json({ letter });
-  } catch (error: unknown) {
-    const throwError = new CustomError(
-      (error as Error).message,
-      500,
-      "letter is gone!"
-    );
-    next(throwError);
-  }
-};
-
 export const deleteLetterById = async (
   req: Request,
   res: Response,
@@ -47,20 +28,14 @@ export const deleteLetterById = async (
 ) => {
   try {
     const { idLetter } = req.params;
-    const { token } = req.query;
-
-    if (token !== process.env.TOKEN) {
-      res.status(498).json({ message: "Letter Token invalid" });
-      return;
-    }
 
     const letter = await Letter.findByIdAndDelete(idLetter);
-    res.status(204).json({ letter });
+    res.status(200).json({ letter });
   } catch (error: unknown) {
     const throwError = new CustomError(
       (error as Error).message,
       500,
-      "Letter is gone!"
+      "tha letter isn't around"
     );
     next(throwError);
   }
