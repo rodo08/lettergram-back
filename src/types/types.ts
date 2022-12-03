@@ -16,5 +16,5 @@ export interface RegisterData extends UserCredentials {
 }
 
 export interface CustomRequest extends Request {
-  userId: string
+  userId: string;
 }
