@@ -40,3 +40,22 @@ export const deleteLetterById = async (
     next(throwError);
   }
 };
+
+export const createLetter = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const newLetter = await Letter.create(req.body);
+
+    res.status(201).json(newLetter);
+  } catch (error: unknown) {
+    const customError = new CustomError(
+      (error as Error).message,
+      404,
+      "we couldn't create that letter"
+    );
+    next(customError);
+  }
+};
