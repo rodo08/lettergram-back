@@ -18,3 +18,10 @@ export interface RegisterData extends UserCredentials {
 export interface CustomRequest extends Request {
   userId: string;
 }
+
+export interface LetterStructure {
+  title: string;
+  description: string;
+  image: string;
+  location: string;
+}
