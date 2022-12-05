@@ -2,7 +2,11 @@ import type { NextFunction, Request, Response } from "express";
 import CustomError from "../../CustomError/CustomError";
 import Letter from "../../database/models/letters";
 import letterMock from "../../mocks/letterMock";
-import { deleteLetterById, getAllLetters } from "./letterControllers";
+import {
+  createLetter,
+  deleteLetterById,
+  getAllLetters,
+} from "./letterControllers";
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -78,6 +82,41 @@ describe("Given a deleteLetterById controller", () => {
 
         expect(next).toHaveBeenCalledWith(customError);
       });
+    });
+  });
+});
+
+describe("Given a createLetter controller", () => {
+  describe("When it receives a request with several requiered parameters", () => {
+    test("Then it should call the create method with a 201 status", async () => {
+      const status = 201;
+      const letter = letterMock;
+
+      const req: Partial<Request> = {
+        body: letter,
+      };
+
+      Letter.create = jest.fn().mockResolvedValue(letter);
+
+      await createLetter(req as Request, res as Response, next as NextFunction);
+
+      expect(res.status).toHaveBeenCalledWith(status);
+    });
+  });
+
+  describe("When it receives a request with an error", () => {
+    test("Then it should call next function with a custom error", async () => {
+      const customError = new CustomError("", 500, "letter is gone!");
+
+      const req: Partial<Request> = {
+        body: {},
+      };
+
+      Letter.create = jest.fn().mockRejectedValue(customError);
+
+      await createLetter(req as Request, res as Response, next as NextFunction);
+
+      expect(next).toBeCalled();
     });
   });
 });

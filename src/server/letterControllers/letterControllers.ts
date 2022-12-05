@@ -2,6 +2,7 @@ import "../../loadEnvironment.js";
 import type { NextFunction, Request, Response } from "express";
 import CustomError from "../../CustomError/CustomError.js";
 import Letter from "../../database/models/letters.js";
+import type { LetterStructure } from "../../types/types.js";
 
 export const getAllLetters = async (
   req: Request,
@@ -38,5 +39,31 @@ export const deleteLetterById = async (
       "tha letter isn't around"
     );
     next(throwError);
+  }
+};
+
+export const createLetter = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { title, description, image, location } = req.body as LetterStructure;
+
+    const newLetter = await Letter.create({
+      title,
+      description,
+      image,
+      location,
+    });
+
+    res.status(201).json(newLetter);
+  } catch (error: unknown) {
+    const customError = new CustomError(
+      (error as Error).message,
+      404,
+      "we couldn't create that letter"
+    );
+    next(customError);
   }
 };
