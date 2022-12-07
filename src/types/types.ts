@@ -25,3 +25,9 @@ export interface LetterStructure {
   image: string;
   location: string;
 }
+
+export interface LetterCustomRequest extends Request {
+  params: {
+    letterId: string;
+  };
+}
