@@ -1,16 +1,23 @@
 import type { NextFunction, Request, Response } from "express";
+import mongoose from "mongoose";
 import CustomError from "../../CustomError/CustomError";
 import Letter from "../../database/models/letters";
 import letterMock from "../../mocks/letterMock";
+import type { LetterCustomRequest } from "../../types/types";
 import {
   createLetter,
   deleteLetterById,
   getAllLetters,
+  getLetterById,
 } from "./letterControllers";
 
 beforeEach(() => {
   jest.clearAllMocks();
 });
+
+const req: Partial<LetterCustomRequest> = {
+  params: { letterId: letterMock._id },
+};
 
 const res: Partial<Response> = {
   status: jest.fn().mockReturnThis(),
@@ -117,6 +124,62 @@ describe("Given a createLetter controller", () => {
       await createLetter(req as Request, res as Response, next as NextFunction);
 
       expect(next).toBeCalled();
+    });
+  });
+});
+
+describe("Given a getLetterById", () => {
+  describe("When it recieves a request with a letterId in it's body", () => {
+    test("Then it should return a response and call its method status 200 and find a letter", async () => {
+      const expectedStatus = 200;
+      const idToFind = new mongoose.Types.ObjectId();
+
+      req.params = { letterId: idToFind.toString() };
+
+      Letter.findById = jest.fn().mockResolvedValueOnce(letterMock);
+
+      await getLetterById(
+        req as LetterCustomRequest,
+        res as Response,
+        next as NextFunction
+      );
+
+      expect(res.status).toHaveBeenCalledWith(expectedStatus);
+    });
+  });
+  describe("When it receives a request with a wrong letterId in it's body", () => {
+    test("Then next function should be called with a 'Sorry, could't find that letter' error", async () => {
+      const customError = new CustomError(
+        "Database doesn't work, try again later",
+        500,
+        "Database doesn't work, try again later"
+      );
+      Letter.findById = jest.fn().mockRejectedValue(undefined);
+
+      await getLetterById(
+        req as LetterCustomRequest,
+        res as Response,
+        next as NextFunction
+      );
+      expect(next).toHaveBeenCalledWith(customError);
+    });
+  });
+
+  describe("When it receives a request with a wrong letterId in it's body", () => {
+    test("Then next function should be called with a 'Sorry, could't find that letter' error", async () => {
+      const customError = new CustomError(
+        "No Letter found",
+        204,
+        "Sorry, could't find that letter"
+      );
+      Letter.findById = jest.fn().mockResolvedValue(undefined);
+
+      await getLetterById(
+        req as LetterCustomRequest,
+        res as Response,
+        next as NextFunction
+      );
+      expect(next).toHaveBeenCalledWith(customError);
     });
   });
 });
